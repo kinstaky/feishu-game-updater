@@ -1,0 +1,20 @@
+[Unit]
+Description=Feishu Sheet Game Updater
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=%i
+WorkingDirectory=SCRIPT_DIR_PLACEHOLDER
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=SCRIPT_DIR_PLACEHOLDER/.env
+ExecStart=PYTHON_PATH_PLACEHOLDER SCRIPT_DIR_PLACEHOLDER/sheet_updater.py --verbose
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=feishu-game-updater
+
+[Install]
+WantedBy=multi-user.target
